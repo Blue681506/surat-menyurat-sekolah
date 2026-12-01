@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - E-Surat Sekolah</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #173b70;
+            color: white;
+            padding: 28px 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #c7d8f2;
+            margin-bottom: 40px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #a9c2e8;
+            margin: 25px 10px 12px;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px 14px;
+            color: #e2ebfa;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: #2d64b3;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .user {
+            background: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #2459a5, #397fe0);
+            padding: 30px;
+            color: white;
+            border-radius: 13px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .welcome p {
+            color: #e0ebff;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .card-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .card-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2459a5;
+        }
+
+        .content-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .content-box p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .logout {
+            width: 100%;
+            border: none;
+            background: #dc4545;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 35px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #c53030;
+        }
+
+        /* POPUP KONFIRMASI LOGOUT */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: scale(0.8) translateY(20px);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            width: 65px;
+            height: 65px;
+            background: #fee2e2;
+            color: #dc4545;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .modal-box h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .modal-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-cancel {
+            background: #e8edf5;
+            color: #334155;
+        }
+
+        .btn-cancel:hover {
+            background: #d7dfeb;
+        }
+
+        .btn-confirm {
+            background: #dc4545;
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background: #c53030;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">E-SURAT</div>
+        <div class="subtitle">Sistem Informasi Surat Menyurat</div>
+
+        <div class="menu-title">Menu Utama</div>
+
+        <nav class="menu">
+            <a href="{{ route('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ route('surat-masuk.index') }}">Surat Masuk</a>
+            <a href="{{ route('disposisi.index') }}">Disposisi</a>
+            <a href="{{ route('surat-keluar.index') }}">Surat Keluar</a>
+            <a href="{{ route('arsip.index') }}">Arsip Surat</a>
+        </nav>
+
+        {{-- MENU KHUSUS ADMIN --}}
+        @if(auth()->user()->role === 'admin')
+            <div class="menu-title">Pengaturan</div>
+
+            <nav class="menu">
+                <a href="{{ route('manajemen-pengguna.index') }}">
+                    Manajemen Pengguna
+                </a>
+            </nav>
+        @endif
+
+        <form action="{{ route('logout') }}" method="POST" id="logoutForm">
+            @csrf
+
+            <button type="button" class="logout" onclick="openLogoutModal()">
+                Logout
+            </button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Dashboard</h2>
+
+            <div class="user">
+                {{ auth()->user()->nama }} |
+                {{ strtoupper(auth()->user()->role) }}
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h2>Selamat Datang di E-Surat Sekolah!</h2>
+            <p>
+                Sistem Pengelolaan dan Arsip Surat Menyurat
+                Sekolah Berbasis Digital.
+            </p>
+        </section>
+
+        <h3 class="section-title">Ringkasan Data Surat</h3>
+
+        <section class="cards">
+            <div class="card">
+                <div class="card-label">Total Surat Masuk</div>
+                <div class="card-number">{{ $totalSuratMasuk ?? 0 }}</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Total Disposisi</div>
+                <div class="card-number">{{ $totalDisposisi ?? 0 }}</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Total Surat Keluar</div>
+                <div class="card-number">{{ $totalSuratKeluar ?? 0 }}</div>
+            </div>
+        </section>
+
+        <section class="content-box">
+            <h3 class="section-title">Informasi Sistem</h3>
+
+            <p>
+                E-Surat merupakan aplikasi untuk membantu pengelolaan
+                surat masuk, disposisi, surat keluar, dan pengarsipan
+                dokumen sekolah secara digital.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- POPUP KONFIRMASI LOGOUT -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box">
+            <div class="modal-icon">!</div>
+
+            <h3>Yakin ingin logout?</h3>
+
+            <p>
+                Apakah Anda yakin ingin keluar dari akun E-Surat Sekolah?
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeLogoutModal()">
+                    Tidak
+                </button>
+
+                <button type="button" class="btn-confirm" onclick="confirmLogout()">
+                    Ya, Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logoutModal = document.getElementById('logoutModal');
+
+        function openLogoutModal() {
+            logoutModal.classList.add('show');
+        }
+
+        function closeLogoutModal() {
+            logoutModal.classList.remove('show');
+        }
+
+        function confirmLogout() {
+            if (confirm('Apakah kamu yakin ingin logout?')) { document.getElementById('logoutForm').submit(); }
+        }
+
+        logoutModal.addEventListener('click', function(event) {
+            if (event.target === logoutModal) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
