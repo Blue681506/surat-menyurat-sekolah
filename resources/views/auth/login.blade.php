@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - E-Surat Sekolah</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -44,7 +46,7 @@
         }
 
         .logo h1 span {
-            color: #2563eb;
+            color: var(--brand);
         }
 
         .logo p {
@@ -87,8 +89,8 @@
         }
 
         input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--brand-focus-ring);
         }
 
         .btn-login {
@@ -96,7 +98,7 @@
             padding: 14px;
             border: none;
             border-radius: 7px;
-            background: #2563eb;
+            background: var(--brand);
             color: white;
             font-size: 15px;
             font-weight: bold;
@@ -105,7 +107,7 @@
         }
 
         .btn-login:hover {
-            background: #1d4ed8;
+            background: var(--brand-dark);
         }
 
         .error {

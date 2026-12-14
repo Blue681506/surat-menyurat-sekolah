@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Pengguna - E-Surat</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -22,7 +24,7 @@
         .sidebar {
             width: 250px;
             height: 100vh;
-            background: #173b70;
+            background: var(--brand);
             position: fixed;
             left: 0;
             top: 0;
@@ -38,13 +40,13 @@
 
         .brand-subtitle {
             font-size: 12px;
-            color: #c8d8ef;
+            color: var(--brand-on-soft);
             margin-bottom: 35px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #a9c0df;
+            color: var(--brand-on-muted);
             margin: 22px 10px 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -52,7 +54,7 @@
 
         .menu a {
             display: block;
-            color: #dce8f8;
+            color: var(--brand-on-soft);
             text-decoration: none;
             padding: 12px 14px;
             border-radius: 7px;
@@ -62,7 +64,7 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #2c5b96;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -79,7 +81,7 @@
         }
 
         .topbar h2 {
-            color: #173b70;
+            color: var(--brand);
             font-size: 22px;
         }
 
@@ -89,7 +91,7 @@
         }
 
         .welcome {
-            background: linear-gradient(120deg, #173b70, #3478c5);
+            background: var(--brand-gradient);
             color: white;
             padding: 25px 28px;
             border-radius: 12px;
@@ -103,7 +105,7 @@
 
         .welcome p {
             font-size: 13px;
-            color: #e0ebfa;
+            color: var(--brand-on-soft);
         }
 
         .table-card {
@@ -122,7 +124,7 @@
         }
 
         .table-header h3 {
-            color: #173b70;
+            color: var(--brand);
             font-size: 17px;
         }
 
@@ -138,21 +140,21 @@
         }
 
         .btn-add {
-            background: #2563a9;
+            background: var(--brand);
             color: white;
         }
 
         .btn-add:hover {
-            background: #173b70;
+            background: var(--brand-dark);
         }
 
         .btn-edit {
-            background: #e0edff;
-            color: #1d4f91;
+            background: var(--brand-tint);
+            color: var(--brand);
         }
 
         .btn-edit:hover {
-            background: #c8ddfa;
+            background: var(--brand-tint-strong);
         }
 
         .btn-delete {
@@ -176,11 +178,11 @@
         }
 
         thead {
-            background: #edf3fb;
+            background: var(--brand-tint);
         }
 
         th {
-            color: #345477;
+            color: var(--brand);
             font-size: 12px;
             text-align: left;
             padding: 14px 12px;
@@ -188,21 +190,21 @@
 
         td {
             padding: 14px 12px;
-            border-bottom: 1px solid #edf0f5;
+            border-bottom: 1px solid var(--brand-tint-border);
             font-size: 13px;
             color: #475569;
         }
 
         tbody tr:hover {
-            background: #f8faff;
+            background: var(--brand-surface);
         }
 
         .role {
             display: inline-block;
             padding: 5px 9px;
             border-radius: 20px;
-            background: #e0edff;
-            color: #1d4f91;
+            background: var(--brand-tint);
+            color: var(--brand);
             font-size: 11px;
             font-weight: bold;
         }
@@ -353,12 +355,12 @@
         }
 
         .btn-cancel {
-            background: #e8edf5;
+            background: var(--brand-tint);
             color: #334155;
         }
 
         .btn-cancel:hover {
-            background: #d7dfeb;
+            background: var(--brand-tint-strong);
         }
 
         .btn-confirm {
@@ -398,8 +400,7 @@
 <body>
 
 <aside class="sidebar">
-    <div class="brand">E-SURAT</div>
-    <div class="brand-subtitle">Sistem Informasi Surat Menyurat</div>
+    @include('partials.brand')
 
     <div class="menu-title">Menu Utama</div>
 

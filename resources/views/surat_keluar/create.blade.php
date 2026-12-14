@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Surat Keluar - E-Surat Sekolah</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -22,7 +24,7 @@
         .sidebar {
             width: 250px;
             height: 100vh;
-            background: #173b70;
+            background: var(--brand);
             position: fixed;
             left: 0;
             top: 0;
@@ -39,14 +41,14 @@
 
         .menu-title {
             font-size: 12px;
-            color: #a9c0e4;
+            color: var(--brand-on-muted);
             margin: 25px 12px 12px;
             text-transform: uppercase;
         }
 
         .menu a {
             display: block;
-            color: #dce8fa;
+            color: var(--brand-on-soft);
             text-decoration: none;
             padding: 13px 14px;
             border-radius: 8px;
@@ -56,7 +58,7 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #2c5590;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -74,7 +76,7 @@
 
         .topbar h2 {
             font-size: 25px;
-            color: #173b70;
+            color: var(--brand);
         }
 
         .user {
@@ -94,13 +96,13 @@
         }
 
         .card-header {
-            border-bottom: 1px solid #e5eaf2;
+            border-bottom: 1px solid var(--brand-tint-border);
             padding-bottom: 18px;
             margin-bottom: 25px;
         }
 
         .card-header h3 {
-            color: #173b70;
+            color: var(--brand);
             font-size: 20px;
             margin-bottom: 7px;
         }
@@ -126,7 +128,7 @@
         textarea {
             width: 100%;
             padding: 13px 14px;
-            border: 1px solid #d8e0ec;
+            border: 1px solid var(--brand-tint-border);
             border-radius: 8px;
             outline: none;
             font-size: 14px;
@@ -135,7 +137,7 @@
 
         input:focus,
         textarea:focus {
-            border-color: #3478c9;
+            border-color: var(--brand);
             box-shadow: 0 0 0 3px rgba(52,120,201,.10);
         }
 
@@ -145,7 +147,7 @@
         }
 
         input[type="file"] {
-            background: #f8faff;
+            background: var(--brand-surface);
             padding: 12px;
         }
 
@@ -175,7 +177,7 @@
             justify-content: flex-end;
             gap: 12px;
             margin-top: 30px;
-            border-top: 1px solid #e5eaf2;
+            border-top: 1px solid var(--brand-tint-border);
             padding-top: 22px;
         }
 
@@ -191,17 +193,17 @@
         }
 
         .btn-back {
-            background: #edf1f7;
+            background: var(--brand-tint);
             color: #53647c;
         }
 
         .btn-submit {
-            background: #245da5;
+            background: var(--brand);
             color: white;
         }
 
         .btn-submit:hover {
-            background: #173b70;
+            background: var(--brand-dark);
         }
 
         @media(max-width: 768px) {
@@ -220,7 +222,7 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">E-SURAT</div>
+        @include('partials.brand')
 
         <div class="menu-title">Menu Utama</div>
 

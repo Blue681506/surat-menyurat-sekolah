@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - E-Surat Sekolah</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -23,7 +25,7 @@
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #173b70;
+            background: var(--brand);
             color: white;
             padding: 28px 20px;
         }
@@ -36,13 +38,13 @@
 
         .subtitle {
             font-size: 12px;
-            color: #c7d8f2;
+            color: var(--brand-on-soft);
             margin-bottom: 40px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #a9c2e8;
+            color: var(--brand-on-muted);
             margin: 25px 10px 12px;
             text-transform: uppercase;
         }
@@ -50,7 +52,7 @@
         .menu a {
             display: block;
             padding: 13px 14px;
-            color: #e2ebfa;
+            color: var(--brand-on-soft);
             text-decoration: none;
             border-radius: 8px;
             margin-bottom: 7px;
@@ -59,7 +61,7 @@
 
         .menu a.active,
         .menu a:hover {
-            background: #2d64b3;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -88,7 +90,7 @@
         }
 
         .welcome {
-            background: linear-gradient(120deg, #2459a5, #397fe0);
+            background: var(--brand-gradient);
             padding: 30px;
             color: white;
             border-radius: 13px;
@@ -101,7 +103,7 @@
         }
 
         .welcome p {
-            color: #e0ebff;
+            color: var(--brand-on-soft);
             font-size: 14px;
         }
 
@@ -133,7 +135,7 @@
         .card-number {
             font-size: 30px;
             font-weight: bold;
-            color: #2459a5;
+            color: var(--brand);
         }
 
         .content-box {
@@ -245,12 +247,12 @@
         }
 
         .btn-cancel {
-            background: #e8edf5;
+            background: var(--brand-tint);
             color: #334155;
         }
 
         .btn-cancel:hover {
-            background: #d7dfeb;
+            background: var(--brand-tint-strong);
         }
 
         .btn-confirm {
@@ -294,8 +296,7 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">E-SURAT</div>
-        <div class="subtitle">Sistem Informasi Surat Menyurat</div>
+        @include('partials.brand')
 
         <div class="menu-title">Menu Utama</div>
 

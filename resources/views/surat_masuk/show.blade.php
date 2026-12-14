@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Surat Masuk - E-Surat Sekolah</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -15,7 +17,7 @@
         }
 
         body {
-            background: #f4f7fb;
+            background: #f6f7fa;
             color: #263449;
         }
 
@@ -23,7 +25,7 @@
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #142d4e;
+            background: var(--brand);
             padding: 28px 20px;
             color: white;
         }
@@ -35,12 +37,12 @@
         }
 
         .brand span {
-            color: #55b9e9;
+            color: var(--brand-on-muted);
         }
 
         .menu-title {
             font-size: 11px;
-            color: #91a5bd;
+            color: var(--brand-on-muted);
             margin: 25px 12px 12px;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -48,7 +50,7 @@
 
         .menu a {
             display: block;
-            color: #c5d2e2;
+            color: var(--brand-on-soft);
             text-decoration: none;
             padding: 13px 14px;
             border-radius: 8px;
@@ -58,7 +60,7 @@
 
         .menu a.active,
         .menu a:hover {
-            background: #24517d;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -113,7 +115,7 @@
             grid-template-columns: 180px 1fr;
             gap: 15px;
             padding: 17px 0;
-            border-bottom: 1px solid #edf0f5;
+            border-bottom: 1px solid var(--brand-tint-border);
             font-size: 14px;
         }
 
@@ -129,8 +131,8 @@
         .document {
             display: inline-block;
             padding: 10px 15px;
-            background: #eef5fc;
-            color: #1769aa;
+            background: var(--brand-tint);
+            color: var(--brand);
             border-radius: 7px;
             text-decoration: none;
             font-size: 13px;
@@ -152,12 +154,12 @@
         }
 
         .btn-primary {
-            background: #1769aa;
+            background: var(--brand);
             color: white;
         }
 
         .btn-secondary {
-            background: #edf1f6;
+            background: var(--brand-tint);
             color: #526176;
         }
 
@@ -186,7 +188,7 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">E-<span>SURAT</span></div>
+        @include('partials.brand')
 
         <div class="menu">
             <div class="menu-title">Menu Utama</div>

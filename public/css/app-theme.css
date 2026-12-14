@@ -1,0 +1,34 @@
+/* ============================================================================
+   TEMA WARNA E-SURAT
+   ----------------------------------------------------------------------------
+   Semua warna utama aplikasi didefinisikan di sini dalam satu tempat.
+   Untuk mengganti tema, cukup ubah --brand dan --brand-dark di bawah.
+
+   Catatan: warna STATUS (hijau/merah/kuning/teal/ungu) sengaja TIDAK
+   memakai variable ini agar Draft, Disetujui, Revisi, Dikirim, dan Arsip
+   tetap mudah dibedakan.
+   ========================================================================= */
+
+:root {
+    /* Warna utama aplikasi */
+    --brand: #312E8D;
+    --brand-dark: #26236E;   /* versi lebih gelap untuk hover */
+    --brand-light: #5A57C4;  /* versi lebih terang untuk gradasi */
+
+    /* Teks / ikon di atas latar gelap */
+    --brand-on: #FFFFFF;
+    --brand-on-soft: #D6D5F5;
+    --brand-on-muted: #AEACEA;
+
+    /* Tint lembut untuk latar terang */
+    --brand-tint: #EAE9F8;
+    --brand-tint-strong: #DCDBF4;
+    --brand-tint-border: #D3D2F0;
+    --brand-surface: #F7F7FD;   /* hover baris tabel, latar sangat lembut */
+
+    /* Gradasi banner (tetap berbasis #312E8D) */
+    --brand-gradient: linear-gradient(120deg, var(--brand), var(--brand-light));
+
+    /* Fokus input */
+    --brand-focus-ring: rgba(49, 46, 141, 0.12);
+}

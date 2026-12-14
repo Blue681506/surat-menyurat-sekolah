@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Surat Masuk</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -22,7 +24,7 @@
         .sidebar {
             width: 240px;
             height: 100vh;
-            background: #102a43;
+            background: var(--brand);
             color: white;
             position: fixed;
             padding: 25px 18px;
@@ -35,7 +37,7 @@
 
         .sidebar a {
             display: block;
-            color: #dbeafe;
+            color: var(--brand-on-soft);
             text-decoration: none;
             padding: 13px;
             border-radius: 7px;
@@ -44,7 +46,7 @@
 
         .sidebar a.active,
         .sidebar a:hover {
-            background: #2563eb;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -103,7 +105,7 @@
         }
 
         .current-file a {
-            color: #2563eb;
+            color: var(--brand);
             text-decoration: none;
         }
 
@@ -129,12 +131,12 @@
         }
 
         .btn-primary {
-            background: #2563eb;
+            background: var(--brand);
             color: white;
         }
 
         .btn-secondary {
-            background: #e2e8f0;
+            background: var(--brand-tint);
             color: #334155;
         }
     </style>
@@ -143,7 +145,7 @@
 <body>
 
     <aside class="sidebar">
-        <h2>E-SURAT SEKOLAH</h2>
+        @include('partials.brand')
 
         <a href="/">Dashboard</a>
         <a href="{{ route('surat-masuk.index') }}" class="active">Surat Masuk</a>

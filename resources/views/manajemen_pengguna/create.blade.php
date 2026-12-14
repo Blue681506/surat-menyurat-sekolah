@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Pengguna - E-Surat</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -22,7 +24,7 @@
         .sidebar {
             width: 250px;
             height: 100vh;
-            background: #173b70;
+            background: var(--brand);
             position: fixed;
             left: 0;
             top: 0;
@@ -38,13 +40,13 @@
 
         .brand-subtitle {
             font-size: 12px;
-            color: #c8d8ef;
+            color: var(--brand-on-soft);
             margin-bottom: 35px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #a9c0df;
+            color: var(--brand-on-muted);
             margin: 22px 10px 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -52,7 +54,7 @@
 
         .menu a {
             display: block;
-            color: #dce8f8;
+            color: var(--brand-on-soft);
             text-decoration: none;
             padding: 12px 14px;
             border-radius: 7px;
@@ -62,7 +64,7 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #2c5b96;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -79,7 +81,7 @@
         }
 
         .topbar h2 {
-            color: #173b70;
+            color: var(--brand);
             font-size: 22px;
         }
 
@@ -89,7 +91,7 @@
         }
 
         .welcome {
-            background: linear-gradient(120deg, #173b70, #3478c5);
+            background: var(--brand-gradient);
             color: white;
             padding: 25px 28px;
             border-radius: 12px;
@@ -103,7 +105,7 @@
 
         .welcome p {
             font-size: 13px;
-            color: #e0ebfa;
+            color: var(--brand-on-soft);
         }
 
         .form-card {
@@ -115,7 +117,7 @@
         }
 
         .form-card h3 {
-            color: #173b70;
+            color: var(--brand);
             margin-bottom: 22px;
             font-size: 18px;
         }
@@ -145,7 +147,7 @@
         input, select {
             width: 100%;
             padding: 12px 13px;
-            border: 1px solid #d5deea;
+            border: 1px solid var(--brand-tint-border);
             border-radius: 7px;
             outline: none;
             font-size: 14px;
@@ -153,7 +155,7 @@
         }
 
         input:focus, select:focus {
-            border-color: #3478c5;
+            border-color: var(--brand);
             box-shadow: 0 0 0 3px rgba(52,120,197,0.10);
         }
 
@@ -196,21 +198,21 @@
         }
 
         .btn-primary {
-            background: #2563a9;
+            background: var(--brand);
             color: white;
         }
 
         .btn-primary:hover {
-            background: #173b70;
+            background: var(--brand-dark);
         }
 
         .btn-secondary {
-            background: #e8edf5;
+            background: var(--brand-tint);
             color: #34445a;
         }
 
         .btn-secondary:hover {
-            background: #d9e2ef;
+            background: var(--brand-tint-strong);
         }
 
         @media (max-width: 800px) {
@@ -244,8 +246,7 @@
 <body>
 
 <aside class="sidebar">
-    <div class="brand">E-SURAT</div>
-    <div class="brand-subtitle">Sistem Informasi Surat Menyurat</div>
+    @include('partials.brand')
 
     <div class="menu-title">Menu Utama</div>
 

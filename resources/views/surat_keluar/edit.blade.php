@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Surat Keluar - E-Surat Sekolah</title>
 
+    <link rel="stylesheet" href="{{ asset('css/app-theme.css') }}">
+
     <style>
         * {
             margin: 0;
@@ -23,7 +25,7 @@
             position: fixed;
             width: 250px;
             height: 100vh;
-            background: #173b70;
+            background: var(--brand);
             color: white;
             padding: 25px 18px;
         }
@@ -36,13 +38,13 @@
 
         .brand-desc {
             font-size: 12px;
-            color: #c5d5ed;
+            color: var(--brand-on-soft);
             margin-bottom: 35px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #a9bfdf;
+            color: var(--brand-on-muted);
             margin-bottom: 15px;
             letter-spacing: 1px;
         }
@@ -50,7 +52,7 @@
         .menu a {
             display: block;
             text-decoration: none;
-            color: #dce8f8;
+            color: var(--brand-on-soft);
             padding: 13px 15px;
             margin-bottom: 7px;
             border-radius: 8px;
@@ -59,7 +61,7 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #2d5b96;
+            background: var(--brand-light);
             color: white;
         }
 
@@ -95,7 +97,7 @@
 
         .topbar h2 {
             font-size: 23px;
-            color: #173b70;
+            color: var(--brand);
         }
 
         .user-info {
@@ -107,7 +109,7 @@
         }
 
         .hero {
-            background: linear-gradient(120deg, #173b70, #3479c7);
+            background: var(--brand-gradient);
             color: white;
             padding: 28px;
             border-radius: 14px;
@@ -120,7 +122,7 @@
         }
 
         .hero p {
-            color: #dceaff;
+            color: var(--brand-on-soft);
             font-size: 14px;
         }
 
@@ -132,7 +134,7 @@
         }
 
         .card h3 {
-            color: #173b70;
+            color: var(--brand);
             font-size: 19px;
             margin-bottom: 8px;
         }
@@ -160,7 +162,7 @@
         input[type="file"] {
             width: 100%;
             padding: 13px;
-            border: 1px solid #dce3ed;
+            border: 1px solid var(--brand-tint-border);
             border-radius: 8px;
             outline: none;
             font-size: 14px;
@@ -168,7 +170,7 @@
         }
 
         input:focus {
-            border-color: #3479c7;
+            border-color: var(--brand);
             box-shadow: 0 0 0 3px rgba(52,121,199,.1);
         }
 
@@ -181,7 +183,7 @@
         }
 
         .current-file a {
-            color: #2466ad;
+            color: var(--brand);
             text-decoration: none;
             font-weight: bold;
         }
@@ -232,12 +234,12 @@
         }
 
         .btn-save {
-            background: #2466ad;
+            background: var(--brand);
             color: white;
         }
 
         .btn-cancel {
-            background: #e8edf5;
+            background: var(--brand-tint);
             color: #42536b;
         }
 
@@ -274,8 +276,7 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">E-SURAT</div>
-        <div class="brand-desc">Sistem Informasi Surat Menyurat</div>
+        @include('partials.brand')
 
         <div class="menu-title">MENU UTAMA</div>
 
