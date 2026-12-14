@@ -3,23 +3,59 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $users = [
+            [
+                'nama' => 'Administrator',
+                'username' => 'admin',
+                'email' => 'admin@esurat.local',
+                'password' => 'admin123',
+                'role' => 'admin',
+                'status' => 'aktif',
+            ],
+            [
+                'nama' => 'Tata Usaha',
+                'username' => 'tu1',
+                'email' => 'tu@esurat.local',
+                'password' => 'tu123',
+                'role' => 'tu',
+                'status' => 'aktif',
+            ],
+            [
+                'nama' => 'Kepala Sekolah',
+                'username' => 'kepsek',
+                'email' => 'kepsek@esurat.local',
+                'password' => 'kepsek123',
+                'role' => 'kepsek',
+                'status' => 'aktif',
+            ],
+            [
+                'nama' => 'Guru Pertama',
+                'username' => 'guru1',
+                'email' => 'guru@esurat.local',
+                'password' => 'guru123',
+                'role' => 'guru',
+                'status' => 'aktif',
+            ],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($users as $user) {
+            User::updateOrCreate(
+                ['username' => $user['username']],
+                [
+                    'nama' => $user['nama'],
+                    'email' => $user['email'],
+                    'password' => Hash::make($user['password']),
+                    'role' => $user['role'],
+                    'status' => $user['status'],
+                ]
+            );
+        }
     }
 }
