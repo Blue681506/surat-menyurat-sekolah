@@ -1,4 +1,4 @@
-
+```php
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -14,19 +14,30 @@ use App\Models\SuratMasuk;
 use App\Models\Disposisi;
 use App\Models\SuratKeluar;
 
-// HALAMAN UTAMA
-Route::get('/', function () {
-    return redirect('/login');
-});
+// =========================
+// HALAMAN UTAMA / LANDING PAGE
+// =========================
 
+Route::get('/', function () {
+    return view('landing');
+})->name('home');
+
+
+// =========================
 // LOGIN
+// =========================
+
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.process');
 
+
+// =========================
 // SEMUA ROUTE YANG MEMERLUKAN LOGIN
+// =========================
+
 Route::middleware('auth')->group(function () {
 
     // =========================
@@ -137,36 +148,4 @@ Route::middleware('auth')->group(function () {
     // ARSIP SURAT
     // =========================
 
-    Route::get('/arsip', [ArsipSuratController::class, 'index'])
-        ->name('arsip.index');
-
-
-    // =========================
-    // MANAJEMEN PENGGUNA
-    // KHUSUS ADMIN
-    // =========================
-
-    Route::get('/manajemen-pengguna', [ManajemenPenggunaController::class, 'index'])
-        ->name('manajemen-pengguna.index');
-
-    // Form tambah pengguna
-    Route::get('/manajemen-pengguna/create', [ManajemenPenggunaController::class, 'create'])
-        ->name('manajemen-pengguna.create');
-
-    // Simpan pengguna baru
-    Route::post('/manajemen-pengguna', [ManajemenPenggunaController::class, 'store'])
-        ->name('manajemen-pengguna.store');
-
-    // Form edit pengguna
-    Route::get('/manajemen-pengguna/{id}/edit', [ManajemenPenggunaController::class, 'edit'])
-        ->name('manajemen-pengguna.edit');
-
-    // Perbarui pengguna
-    Route::put('/manajemen-pengguna/{id}', [ManajemenPenggunaController::class, 'update'])
-        ->name('manajemen-pengguna.update');
-
-    // Hapus pengguna
-    Route::delete('/manajemen-pengguna/{id}', [ManajemenPenggunaController::class, 'destroy'])
-        ->name('manajemen-pengguna.destroy');
-
-});
+    Route::get('/arsip', [ArsipSuratController::class
