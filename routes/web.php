@@ -1,5 +1,6 @@
-```php
+<CodeBlock language="php" editable>
 <?php
+
 
 use Illuminate\Support\Facades\Route;
 
@@ -14,138 +15,131 @@ use App\Models\SuratMasuk;
 use App\Models\Disposisi;
 use App\Models\SuratKeluar;
 
-// =========================
 // HALAMAN UTAMA / LANDING PAGE
-// =========================
 
 Route::get('/', function () {
-    return view('landing');
+return view('landing');
 })->name('home');
 
-
-// =========================
 // LOGIN
-// =========================
 
 Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
+->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.process');
+->name('login.process');
 
-
-// =========================
 // SEMUA ROUTE YANG MEMERLUKAN LOGIN
-// =========================
 
 Route::middleware('auth')->group(function () {
 
-    // =========================
-    // DASHBOARD
-    // =========================
+// DASHBOARD
 
-    Route::get('/dashboard', function () {
-        return view('dashboard', [
-            'totalSuratMasuk' => SuratMasuk::count(),
-            'totalDisposisi' => Disposisi::count(),
-            'totalSuratKeluar' => SuratKeluar::count(),
-        ]);
-    })->name('dashboard');
+Route::get('/dashboard', function () {
+return view('dashboard', [
+'totalSuratMasuk' => SuratMasuk::count(),
+'totalDisposisi' => Disposisi::count(),
+'totalSuratKeluar' => SuratKeluar::count(),
+]);
+})->name('dashboard');
 
+// LOGOUT
 
-    // =========================
-    // LOGOUT
-    // =========================
+Route::post('/logout', [AuthController::class, 'logout'])
+->name('logout');
 
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+// SURAT MASUK
 
+Route::get('/surat-masuk', [SuratMasukController::class, 'index'])
+->name('surat-masuk.index');
 
-    // =========================
-    // SURAT MASUK
-    // =========================
+Route::get('/surat-masuk/create', [SuratMasukController::class, 'create'])
+->name('surat-masuk.create');
 
-    Route::get('/surat-masuk', [SuratMasukController::class, 'index'])
-        ->name('surat-masuk.index');
+Route::post('/surat-masuk', [SuratMasukController::class, 'store'])
+->name('surat-masuk.store');
 
-    Route::get('/surat-masuk/create', [SuratMasukController::class, 'create'])
-        ->name('surat-masuk.create');
+Route::get('/surat-masuk/{id}', [SuratMasukController::class, 'show'])
+->name('surat-masuk.show');
 
-    Route::post('/surat-masuk', [SuratMasukController::class, 'store'])
-        ->name('surat-masuk.store');
+Route::get('/surat-masuk/{id}/edit', [SuratMasukController::class, 'edit'])
+->name('surat-masuk.edit');
 
-    Route::get('/surat-masuk/{id}', [SuratMasukController::class, 'show'])
-        ->name('surat-masuk.show');
+Route::put('/surat-masuk/{id}', [SuratMasukController::class, 'update'])
+->name('surat-masuk.update');
 
-    Route::get('/surat-masuk/{id}/edit', [SuratMasukController::class, 'edit'])
-        ->name('surat-masuk.edit');
+Route::delete('/surat-masuk/{id}', [SuratMasukController::class, 'destroy'])
+->name('surat-masuk.destroy');
 
-    Route::put('/surat-masuk/{id}', [SuratMasukController::class, 'update'])
-        ->name('surat-masuk.update');
+// DISPOSISI
 
-    Route::delete('/surat-masuk/{id}', [SuratMasukController::class, 'destroy'])
-        ->name('surat-masuk.destroy');
+Route::get('/disposisi', [DisposisiController::class, 'index'])
+->name('disposisi.index');
 
+Route::get('/disposisi/create', [DisposisiController::class, 'create'])
+->name('disposisi.create');
 
-    // =========================
-    // DISPOSISI
-    // =========================
+Route::post('/disposisi', [DisposisiController::class, 'store'])
+->name('disposisi.store');
 
-    Route::get('/disposisi', [DisposisiController::class, 'index'])
-        ->name('disposisi.index');
+Route::put('/disposisi/{id}/tindak-lanjut', [DisposisiController::class, 'updateTindakLanjut'])
+->name('disposisi.tindak-lanjut');
 
-    Route::get('/disposisi/create', [DisposisiController::class, 'create'])
-        ->name('disposisi.create');
+// SURAT KELUAR
 
-    Route::post('/disposisi', [DisposisiController::class, 'store'])
-        ->name('disposisi.store');
+Route::get('/surat-keluar', [SuratKeluarController::class, 'index'])
+->name('surat-keluar.index');
 
-    Route::put('/disposisi/{id}/tindak-lanjut', [DisposisiController::class, 'updateTindakLanjut'])
-        ->name('disposisi.tindak-lanjut');
+Route::get('/surat-keluar/create', [SuratKeluarController::class, 'create'])
+->name('surat-keluar.create');
 
+Route::post('/surat-keluar', [SuratKeluarController::class, 'store'])
+->name('surat-keluar.store');
 
-    // =========================
-    // SURAT KELUAR
-    // =========================
+Route::get('/surat-keluar/{id}/edit', [SuratKeluarController::class, 'edit'])
+->name('surat-keluar.edit');
 
-    Route::get('/surat-keluar', [SuratKeluarController::class, 'index'])
-        ->name('surat-keluar.index');
+Route::put('/surat-keluar/{id}', [SuratKeluarController::class, 'update'])
+->name('surat-keluar.update');
 
-    Route::get('/surat-keluar/create', [SuratKeluarController::class, 'create'])
-        ->name('surat-keluar.create');
+Route::post('/surat-keluar/{id}/ajukan', [SuratKeluarController::class, 'ajukan'])
+->name('surat-keluar.ajukan');
 
-    Route::post('/surat-keluar', [SuratKeluarController::class, 'store'])
-        ->name('surat-keluar.store');
+Route::post('/surat-keluar/{id}/setujui', [SuratKeluarController::class, 'setujui'])
+->name('surat-keluar.setujui');
 
-    Route::get('/surat-keluar/{id}/edit', [SuratKeluarController::class, 'edit'])
-        ->name('surat-keluar.edit');
+Route::post('/surat-keluar/{id}/revisi', [SuratKeluarController::class, 'revisi'])
+->name('surat-keluar.revisi');
 
-    Route::put('/surat-keluar/{id}', [SuratKeluarController::class, 'update'])
-        ->name('surat-keluar.update');
+Route::post('/surat-keluar/{id}/kirim', [SuratKeluarController::class, 'kirim'])
+->name('surat-keluar.kirim');
 
-    // TU mengajukan surat kepada Kepala Sekolah
-    Route::post('/surat-keluar/{id}/ajukan', [SuratKeluarController::class, 'ajukan'])
-        ->name('surat-keluar.ajukan');
+Route::post('/surat-keluar/{id}/arsipkan', [SuratKeluarController::class, 'arsipkan'])
+->name('surat-keluar.arsipkan');
 
-    // Kepala Sekolah menyetujui surat
-    Route::post('/surat-keluar/{id}/setujui', [SuratKeluarController::class, 'setujui'])
-        ->name('surat-keluar.setujui');
+// ARSIP SURAT
 
-    // Kepala Sekolah meminta revisi
-    Route::post('/surat-keluar/{id}/revisi', [SuratKeluarController::class, 'revisi'])
-        ->name('surat-keluar.revisi');
+Route::get('/arsip', [ArsipSuratController::class, 'index'])
+->name('arsip.index');
 
-    // TU/Admin menandai surat sudah dikirim
-    Route::post('/surat-keluar/{id}/kirim', [SuratKeluarController::class, 'kirim'])
-        ->name('surat-keluar.kirim');
+// MANAJEMEN PENGGUNA
 
-    // TU/Admin mengarsipkan surat
-    Route::post('/surat-keluar/{id}/arsipkan', [SuratKeluarController::class, 'arsipkan'])
-        ->name('surat-keluar.arsipkan');
+Route::get('/manajemen-pengguna', [ManajemenPenggunaController::class, 'index'])
+->name('manajemen-pengguna.index');
 
+Route::get('/manajemen-pengguna/create', [ManajemenPenggunaController::class, 'create'])
+->name('manajemen-pengguna.create');
 
-    // =========================
-    // ARSIP SURAT
-    // =========================
+Route::post('/manajemen-pengguna', [ManajemenPenggunaController::class, 'store'])
+->name('manajemen-pengguna.store');
 
-    Route::get('/arsip', [ArsipSuratController::class
+Route::get('/manajemen-pengguna/{id}/edit', [ManajemenPenggunaController::class, 'edit'])
+->name('manajemen-pengguna.edit');
+
+Route::put('/manajemen-pengguna/{id}', [ManajemenPenggunaController::class, 'update'])
+->name('manajemen-pengguna.update');
+
+Route::delete('/manajemen-pengguna/{id}', [ManajemenPenggunaController::class, 'destroy'])
+->name('manajemen-pengguna.destroy');
+
+});
